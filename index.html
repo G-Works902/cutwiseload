@@ -44,7 +44,7 @@
 <header>
   <div class="inner">
     <h1>Cutwise Load &mdash; プライバシーポリシー / Privacy Policy</h1>
-    <div class="sub">最終更新 / Last updated: 2026-08-10</div>
+    <div class="sub">最終更新 / Last updated: 2026-11-14</div>
   </div>
 </header>
 
@@ -60,8 +60,9 @@ Cutwise Load（以下「本アプリ」）は、G-Works が提供する Windows 
 </p>
 
 <div class="note">
-<strong>本アプリはインターネット通信を一切行いません。</strong>
+<strong>本アプリ自身はインターネット通信を行いません。</strong>
 利用者の情報を収集・送信することはなく、外部のサーバーへ接続することもありません。
+（［ヘルプ］から開くウェブページについては「4.」を参照してください。）
 </div>
 
 <h3>1. 収集する情報</h3>
@@ -84,11 +85,13 @@ Cutwise Load（以下「本アプリ」）は、G-Works が提供する Windows 
       Microsoft Store 版は常に後者です。</li>
   <li><strong>荷台プリセット</strong>（利用者が追加した場合）。
       <code>%LOCALAPPDATA%\CutwiseLoad\containers.json</code></li>
+  <li><strong>品目マスタ</strong>（利用者が品目を登録した場合）。
+      <code>%LOCALAPPDATA%\CutwiseLoad\items.json</code></li>
 </ul>
 
 <h3>3. 利用者が開くファイル</h3>
 <p>
-利用者が読み込む CSV やプロジェクト ファイル（荷物リスト、配送先リストなど）は、
+利用者が読み込む CSV・Excel・プロジェクト ファイル（荷物リスト、配送先リストなど）は、
 計算のためにメモリ上で処理されるだけです。本アプリがそれらを送信・複製・保管することはありません。
 </p>
 
@@ -96,6 +99,15 @@ Cutwise Load（以下「本アプリ」）は、G-Works が提供する Windows 
 <p>
 本アプリはネットワーク通信機能を持ちません。パッケージが要求する機能も
 <code>runFullTrust</code>（Win32 デスクトップ アプリに必須）のみです。
+</p>
+<p>
+［ヘルプ］＞［Cutwise シリーズのアプリ］から姉妹アプリを選んだときは、そのアプリの
+Microsoft Store のページを Microsoft Store アプリ（開けないときは既定のブラウザー）で開きます。
+ページのアドレスには、本アプリから開いたことを示す目印（<code>cid=loadapp</code>）が付き、
+開発者は Microsoft の集計でその回数だけを知ることができます（個人を特定する情報は含まれません）。
+［ヘルプ］＞［G-Works のサイト］を選んだときは、開発者の製品サイト
+（<a href="https://gworks-site.g-works-902.workers.dev/">https://gworks-site.g-works-902.workers.dev/</a>）を
+既定のブラウザーで開きます。いずれも利用者が選んだときにだけ開き、本アプリからそれらのページへ情報を送ることはありません。
 </p>
 
 <h3>5. 第三者への提供</h3>
@@ -110,7 +122,7 @@ Cutwise Load（以下「本アプリ」）は、G-Works が提供する Windows 
 <h3>7. データの保存期間と削除</h3>
 <p>
 設定は利用者が削除するまで端末に残ります。
-<code>%LOCALAPPDATA%\CutwiseLoad\</code> フォルダーを削除すれば、設定と追加した荷台プリセットは消えます。
+<code>%LOCALAPPDATA%\CutwiseLoad\</code> フォルダーを削除すれば、設定・追加した荷台プリセット・品目マスタは消えます。
 アプリをアンインストールしても、利用者が保存したファイルは残ります。
 </p>
 
@@ -146,9 +158,9 @@ This policy explains how the App handles your information.
 </p>
 
 <div class="note">
-<strong>The App makes no network connections at all.</strong>
+<strong>The App itself makes no network connections.</strong>
 It does not collect or transmit any information about you, and it never contacts
-an external server.
+an external server. (For web pages you can open from the Help menu, see section 4.)
 </div>
 
 <h3>1. Information we collect</h3>
@@ -171,11 +183,13 @@ an external server.
       The Microsoft Store build always uses the latter.</li>
   <li><strong>Container presets</strong> you add, at
       <code>%LOCALAPPDATA%\CutwiseLoad\containers.json</code></li>
+  <li><strong>Item library</strong> entries you save, at
+      <code>%LOCALAPPDATA%\CutwiseLoad\items.json</code></li>
 </ul>
 
 <h3>3. Files you open</h3>
 <p>
-CSV and project files you load (cargo lists, drop point lists and so on) are
+CSV, Excel and project files you load (cargo lists, drop point lists and so on) are
 processed in memory to compute the load plan. The App does not transmit, copy
 or retain them.
 </p>
@@ -184,6 +198,17 @@ or retain them.
 <p>
 The App has no networking features. The only capability the package declares is
 <code>runFullTrust</code>, which is required for Win32 desktop applications.
+</p>
+<p>
+When you choose a sister app under [Help] &gt; [Cutwise series apps], the App opens that
+app's Microsoft Store page in the Microsoft Store app (or in your default browser if the
+Store app cannot be opened). The page address carries a tag showing that it was opened
+from the App (<code>cid=loadapp</code>), so the developer can see in Microsoft's statistics
+how many times this happened, and nothing that identifies you. When you choose
+[Help] &gt; [G-Works website], the App opens the developer's product website
+(<a href="https://gworks-site.g-works-902.workers.dev/">https://gworks-site.g-works-902.workers.dev/</a>)
+in your default browser. These pages open only when you choose them, and the App sends
+no information to them.
 </p>
 
 <h3>5. Sharing with third parties</h3>
@@ -198,8 +223,8 @@ printer driver. The App does not retain or transmit printed content.
 <h3>7. Data retention and deletion</h3>
 <p>
 Settings remain on your device until you delete them. Removing the
-<code>%LOCALAPPDATA%\CutwiseLoad\</code> folder deletes your settings and any
-container presets you added. Uninstalling the App leaves files you saved intact.
+<code>%LOCALAPPDATA%\CutwiseLoad\</code> folder deletes your settings, any
+container presets you added and your item library. Uninstalling the App leaves files you saved intact.
 </p>
 
 <h3>8. Security</h3>
