@@ -44,7 +44,7 @@
 <header>
   <div class="inner">
     <h1>Cutwise Load &mdash; プライバシーポリシー / Privacy Policy</h1>
-    <div class="sub">最終更新 / Last updated: 2026-11-14</div>
+    <div class="sub">最終更新 / Last updated: 2026-12-04</div>
   </div>
 </header>
 
@@ -63,6 +63,7 @@ Cutwise Load（以下「本アプリ」）は、G-Works が提供する Windows 
 <strong>本アプリ自身はインターネット通信を行いません。</strong>
 利用者の情報を収集・送信することはなく、外部のサーバーへ接続することもありません。
 （［ヘルプ］から開くウェブページについては「4.」を参照してください。）
+AI 連携（「3b.」を参照）を使うときは、利用者が AI アシスタントに渡した内容が、その AI アシスタントの提供元へ送られることがあります。
 </div>
 
 <h3>1. 収集する情報</h3>
@@ -95,13 +96,34 @@ Cutwise Load（以下「本アプリ」）は、G-Works が提供する Windows 
 計算のためにメモリ上で処理されるだけです。本アプリがそれらを送信・複製・保管することはありません。
 </p>
 
+<h3>3b. AI 連携（MCP）</h3>
+<p>
+本アプリには、AI アシスタント（Claude Desktop など）から積み付けの計算などを使うための補助プログラム
+（<code>cutwise-load-mcp.exe</code>）が含まれます。このプログラムは、利用者が自分で AI アシスタントに
+登録したときだけ、その AI アシスタントによって同じパソコンの中で起動されます。このプログラム自身は
+インターネットに接続せず、G-Works を含む外部に何も送信しません。
+</p>
+<p>
+このプログラムは、AI アシスタントが渡した入力（荷物の寸法・重量・個数・品名、配送先の名前と配送順、荷台の寸法、条件など）で
+計算し、その結果を同じパソコンの中でその AI アシスタントに返します。AI アシスタントがファイルのパスを渡したときは、
+その <strong>CSV・Excel の荷物リスト・配送先リストと、プロジェクト ファイル（JSON）を読み取ります</strong>（読むのはパソコンの中の
+完全なパスで指定されたこれらのファイルだけで、書き換えません）。表示言語・単位・CSV の列の対応を合わせるために本アプリの設定を、
+荷台と品目を示すために荷台プリセットと品目マスタを読みますが、いずれも書き換えることはありません。
+利用者が AI アシスタントを通じて頼んだときだけ、プロジェクト ファイル（JSON）と積込手順書（HTML）を
+<code>ドキュメント\Cutwise Load</code> に新しく書き出します（既にあるファイルは上書きしません）。
+そのため、AI アシスタントへ返す結果には、読み取ったファイルの品名・配送先の名前や積み付けの結果が含まれます。
+<strong>AI アシスタントは、利用者とのやり取りや受け取った結果をその提供元（Claude の場合は Anthropic）のサーバーへ
+送ることがあり、その情報はその提供元の定めに従って扱われます。</strong>G-Works はその情報を受け取りません。
+AI アシスタントに何を渡すかは、利用者（会社）の判断によります。
+</p>
+
 <h3>4. ネットワーク・オンラインサービス</h3>
 <p>
 本アプリはネットワーク通信機能を持ちません。パッケージが要求する機能も
 <code>runFullTrust</code>（Win32 デスクトップ アプリに必須）のみです。
 </p>
 <p>
-［ヘルプ］＞［Cutwise シリーズのアプリ］から姉妹アプリを選んだときは、そのアプリの
+［ヘルプ］＞［Cutwise シリーズと関連アプリ］から姉妹アプリ・関連アプリを選んだときは、そのアプリの
 Microsoft Store のページを Microsoft Store アプリ（開けないときは既定のブラウザー）で開きます。
 ページのアドレスには、本アプリから開いたことを示す目印（<code>cid=loadapp</code>）が付き、
 開発者は Microsoft の集計でその回数だけを知ることができます（個人を特定する情報は含まれません）。
@@ -161,6 +183,8 @@ This policy explains how the App handles your information.
 <strong>The App itself makes no network connections.</strong>
 It does not collect or transmit any information about you, and it never contacts
 an external server. (For web pages you can open from the Help menu, see section 4.)
+When you use the AI connection (see section 3b), what you give an AI assistant may be
+sent to that assistant's provider.
 </div>
 
 <h3>1. Information we collect</h3>
@@ -192,6 +216,32 @@ an external server. (For web pages you can open from the Help menu, see section 
 CSV, Excel and project files you load (cargo lists, drop point lists and so on) are
 processed in memory to compute the load plan. The App does not transmit, copy
 or retain them.
+</p>
+
+<h3>3b. AI connection (MCP)</h3>
+<p>
+The App includes a helper program (<code>cutwise-load-mcp.exe</code>) that lets AI
+assistants such as Claude Desktop run the load planning and related calculations. It
+runs only when you register it in an AI assistant yourself, started by that assistant
+on the same PC. The helper itself does not connect to the internet and sends nothing
+to anyone, G-Works included.
+</p>
+<p>
+The helper calculates with the input the AI assistant passes in (cargo dimensions,
+weights, quantities and names, drop point names and delivery order, container size,
+options ...) and returns the result to that assistant on the same PC. When the assistant
+gives a file path, it <strong>reads that CSV or Excel cargo / drop point list or project
+file (JSON)</strong> (only these files, named by a full path on the PC, and never changes
+them). It reads the App's settings to match the display language, units and remembered
+CSV column mapping, and the container presets and item library to list them, and never
+changes any of them. Only when you ask through the AI assistant, it writes a new project
+file (JSON) and loading manifest (HTML) into <code>Documents\Cutwise Load</code>
+(existing files are never overwritten). The results returned to the AI assistant
+therefore include the item and drop point names read from your files and the load plan.
+<strong>The AI assistant may send your conversation and the results it receives to its
+provider's servers (Anthropic for Claude), where they are handled under that provider's
+terms.</strong> G-Works receives none of it. What to give an AI assistant is your (your
+company's) decision.
 </p>
 
 <h3>4. Network and online services</h3>
